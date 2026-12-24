@@ -1,0 +1,100 @@
+# Risk Limits Configuration
+# These are HARD LIMITS enforced by Rust. No exceptions.
+
+[market]
+# Symbols to monitor and trade 
+symbols = ["BTCUSDm"]
+
+[account]
+# Daily loss limit as percentage of account balance
+daily_loss_limit_pct = 0.005# 1.%
+
+# Maximum number of parallel trades across all symbols
+max_parallel_trades = 5
+
+# Maximum number of parallel trades per symbol
+max_trades_per_symbol = 3
+
+# Maximum position size in lots (absolute cap)
+max_position_lots = 500.0
+
+# Base lot size per $1,000 of account balance (10:1 Leverage)
+lot_per_1000 = 0.1
+
+# Risk per trade as percentage of equity
+risk_per_trade_pct = 0.1  # 0.5%
+
+[scaling]
+# Maximum number of scale-ins per trading run
+max_scales = 5
+
+# Minimum locked profit required to scale ($)
+min_scale_profit = 5.0
+
+# Maximum lots per scale-in
+max_scale_lots = 1.1
+
+# Percentage of locked profit usable for scaling
+profit_scale_ratio = 0.8  # Only 50% of locked profits
+
+[exit]
+# Maximum acceptable reversal before forced exit
+reversal_threshold_pct = 0.40  # Increased from 0.20 to allow more breathing room
+
+# Fixed take profit in pips — close immediately when hit
+take_profit_pips = 15.0
+
+# Stall timeout - exit if no price movement
+stall_timeout_ms = 60000  # Increased from 10s to 60s for standard scalp moves
+
+# Cooldown after trade closes
+cooldown_seconds = 15     # Faster recovery for EURUSD bursts
+
+[execution]
+# Maximum acceptable spread (as multiple of average)
+max_spread_multiplier = 1.8  # Tightened from 3.0
+
+# Hard Absolute Spread Cap (in pips)
+max_spread_pips = 2.0  # Default for EURUSD/GBPUSD
+
+# Maximum acceptable latency
+max_latency_ms = 200 # Allow up to 200ms for demo/remote brokers
+
+# Maximum acceptable slippage per trade
+max_slippage_pips = 5.0 # Reduced from 10.0
+
+[overrides.XAUUSDm]
+max_spread_multiplier = 2.0
+max_spread_pips = 500.0  # Gold spread in points: typical ~200pts ($0.20), cap at 500pts ($0.50)
+max_slippage_pips = 10.0
+max_latency_ms = 1000   # Gold/remote broker: allow up to 1000ms
+stall_timeout_ms = 120000 # Increased to 120s for Gold
+sl_pips = 1000            # 1000 points hard SL — set on MT5 server at entry
+tp_pips = 700             # 700 points TP — set on MT5 server at entry
+
+[overrides.XAGUSDm]
+max_spread_multiplier = 2.0
+max_spread_pips = 6.0  # (~6 cents spread for Silver)
+max_slippage_pips = 3.0
+stall_timeout_ms = 90000
+
+[overrides.GBPUSDm]
+max_spread_pips = 2.5
+
+[overrides.BTCUSDm]
+max_spread_pips = 2000.0 # BTC spread in points: typical ~640pts ($6.40), cap at 2000pts ($20.00)
+max_spread_multiplier = 1.3
+max_slippage_pips = 50.0
+max_latency_ms = 1000
+sl_pips = 3500           # 3500 points SL (~$35 at 0.01 lots)
+tp_pips = 8000           # 8000 points TP (~1.6:1 ratio after spread cost, $80 at 0.01 lots)
+
+# EURUSD uses globals
+
+[overrides.ETHUSDm]
+max_spread_pips = 300.0  # ETH spread in points: typical ~100pts ($1.00), cap at 300pts ($3.00)
+max_spread_multiplier = 1.5
+max_slippage_pips = 20.0
+max_latency_ms = 1000  # Crypto/remote broker: allow up to 1000ms
+sl_pips = 500           # 500 points SL (~$5.00 at 0.01 lots)
+tp_pips = 800           # 800 points TP (~$8.00 at 0.01 lots)
